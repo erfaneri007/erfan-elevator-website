@@ -1,0 +1,8 @@
+{
+  "name": "erfan-elevator-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "وب‌سایت فارسی شرکت آسانسوری عرفان با پشتیبانی مستقیم انسانی",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
