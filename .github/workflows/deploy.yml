@@ -1,0 +1,20 @@
+name: Deploy Erfan Website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connect and deploy
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H 194.213.118.71 >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key deploy@194.213.118.71 "sudo /usr/local/sbin/deploy-erfan-site"
